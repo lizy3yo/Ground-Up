@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# AI skill pack (github.com/lizy3yo/AI-Skill): dev tooling, installed per machine, not part of the app
+/.claude/skills/

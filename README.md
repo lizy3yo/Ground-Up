@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ground Up
 
-## Getting Started
+A one-page site for a cold-drinks bar where every drink is built around one ingredient. Swipe or drag the cup, press ← →, or tap a thumbnail: the whole page recolours, the next cup swings in, a giant word slides in behind it and the ingredients float around it.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 and the [web-skills pack](https://github.com/lizy3yo/AI-Skill) for AI coding agents (see below).
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # pricing + a contrast test for every drink theme
+npm run lint && npm run typecheck && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env.local` and fill in what you need.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## AI skill pack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`AGENTS.md` and `CLAUDE.md` point coding agents at the web-skills pack. The pack is dev tooling, so it isn't committed here (`.claude/skills/` is gitignored). Install it on each machine:
 
-## Learn More
+```bash
+# Claude Code (installs as a plugin, nothing lands in the repo)
+/plugin marketplace add lizy3yo/AI-Skill
+/plugin install web-skills@ai-skill
 
-To learn more about Next.js, take a look at the following resources:
+# or copy it into .claude/skills/ for other agents
+git clone --depth 1 https://github.com/lizy3yo/AI-Skill /tmp/ai-skill && cp -r /tmp/ai-skill/skills .claude/skills
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things live
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path | What |
+|---|---|
+| `lib/site.ts` | Brand name, tagline, nav |
+| `lib/drinks.ts` | Every drink: copy, price (cents), theme colours, cup art, floating ingredients, sourcing story |
+| `lib/pricing.ts` | Sizes, milks, sweetness and the one price function |
+| `lib/bag.ts` | Bag store (`useSyncExternalStore` + `localStorage`) |
+| `lib/actions/newsletter.ts` | Newsletter Server Action (zod, optional webhook) |
+| `components/showcase/` | The hero carousel and the build-your-cup panel (client) |
+| `components/sections/` | Menu (the lineup), Ingredients (sourcing), Footer with newsletter (server) |
+| `components/art/` | SVG cup and ingredient illustrations (stand-ins for product photos) |
+| `app/globals.css` | Tokens, registered theme properties, slide choreography, reduced motion |
 
-## Deploy on Vercel
+## Swapping in real product photos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The cups are vector stand-ins. To use real renders, add a transparent image per drink (same framing for all six) and render it with `next/image` inside `components/art/cup.tsx`. See the pack's `immersive-showcase/references/assets.md` for the generation brief.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Not built yet
+
+- **Checkout.** The bag works and persists, but payment isn't connected (see the pack's `integrations` skill).
+- **Newsletter storage.** Signups are validated; set `NEWSLETTER_WEBHOOK_URL` to send them to your provider.
