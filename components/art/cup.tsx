@@ -56,7 +56,8 @@ export function Cup({ drink: { slug, name, kind, cup }, className, decorative = 
   });
 
   return (
-    <svg viewBox="0 0 300 540" className={className} {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": label })}>
+    // color is pinned (the art never uses currentColor) so a theme fade doesn't restyle every shape each frame.
+    <svg viewBox="0 0 300 540" color="#000" className={className} {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": label })}>
       {/* Floor shadow */}
       <ellipse cx="150" cy="522" rx="122" ry="16" fill="url(#cup-shadow)" />
       <ellipse cx="150" cy="517" rx="78" ry="5" fill="#000" opacity=".35" filter="url(#blur-3)" />

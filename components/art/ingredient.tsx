@@ -145,7 +145,8 @@ export const ingredientShapes: Record<IngredientKind, React.ReactNode> = {
 
 export function Ingredient({ kind, className, style }: { kind: IngredientKind; className?: string; style?: React.CSSProperties }) {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden className={className} style={style}>
+    // color is pinned (never used here) so a theme fade doesn't restyle every shape each frame.
+    <svg viewBox="0 0 100 100" color="#000" aria-hidden className={className} style={style}>
       {ingredientShapes[kind]}
     </svg>
   );

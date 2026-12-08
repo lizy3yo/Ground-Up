@@ -6,7 +6,9 @@ const CUP = "M40 182 H260 L232 505 Q230 518 216 518 H84 Q70 518 68 505 Z";
 // Many inline SVGs share these ids instead of each defining (and duplicating) them.
 export function SvgDefs() {
   return (
-    <svg aria-hidden width="0" height="0" className="absolute">
+    // color is pinned: if these defs inherited the fading text colour, every gradient, clip
+    // and filter would be invalidated each frame of a theme fade, redrawing every illustration.
+    <svg aria-hidden width="0" height="0" color="#000" className="absolute">
       <defs>
         {drinks.map(({ slug, cup }) => (
           <linearGradient key={slug} id={`liquid-${slug}`} x1="0" y1="0" x2="0" y2="1">

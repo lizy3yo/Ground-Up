@@ -44,14 +44,21 @@
 }
 
 html {
-  transition:
-    --bg 0.9s var(--ease-out-expo),
-    --bg-2 0.9s var(--ease-out-expo),
-    --ink 0.9s var(--ease-out-expo),
-    --pop 0.9s var(--ease-out-expo),
-    --on-pop 0.9s var(--ease-out-expo);
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+}
+
+/* Theme fade: the variables switch in one frame and each element that paints a theme
+   colour fades it. Transitioning the variables on <html> instead restyles every node on
+   every frame (8,500+, mostly SVG), which dropped a drink switch to ~14 fps.
+   Controls with their own transition-* utility list these properties there. */
+@layer base {
+  :where([class*="-theme"], [class*="-pop"]) {
+    transition:
+      color 0.9s var(--ease-out-expo),
+      background-color 0.9s var(--ease-out-expo),
+      box-shadow 0.9s var(--ease-out-expo);
+  }
 }
 
 body {
@@ -94,7 +101,8 @@ body {
   .word {
     transition:
       transform 1.1s var(--ease-out-expo),
-      opacity 0.6s ease;
+      opacity 0.6s ease,
+      color 0.9s var(--ease-out-expo);
   }
   .word[data-state="before"] { transform: translateX(-18%); opacity: 0; }
   .word[data-state="after"] { transform: translateX(18%); opacity: 0; }

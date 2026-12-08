@@ -38,7 +38,7 @@ export function CustomizePanel({ drink }: { drink: Drink }) {
       </div>
       <button
         type="submit"
-        className="mt-6 flex h-13 w-full items-center justify-between gap-4 rounded-full bg-pop px-6 font-semibold text-on-pop transition-transform duration-150 active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-ink"
+        className="mt-6 flex h-13 w-full items-center justify-between gap-4 rounded-full bg-pop px-6 font-semibold text-on-pop [transition:transform_150ms,background-color_.9s_var(--ease-out-expo),color_.9s_var(--ease-out-expo)] active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-ink"
       >
         <span className="flex items-center gap-2">
           {added === drink.name && <CheckIcon className="size-5" weight="bold" />}
@@ -76,7 +76,7 @@ function Choice<T extends string>(props: {
               onChange={() => props.onChange(item.id)}
               className="peer sr-only"
             />
-            <span className="flex h-9 items-center gap-1 rounded-full px-3.5 text-sm ring-1 ring-theme-ink/35 transition-colors duration-150 hover:ring-theme-ink peer-checked:bg-theme-ink peer-checked:text-theme peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-theme-ink">
+            <span className="flex h-9 items-center gap-1 rounded-full px-3.5 text-sm ring-1 ring-theme-ink/35 transition-[color,background-color,box-shadow] duration-150 hover:ring-theme-ink peer-checked:bg-theme-ink peer-checked:text-theme peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-theme-ink">
               {item.label}
               {item.detail && <span className="text-xs">{item.detail}</span>}
             </span>

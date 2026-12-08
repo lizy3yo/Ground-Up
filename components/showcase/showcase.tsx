@@ -2,7 +2,7 @@
 
 import { CaretLeftIcon } from "@phosphor-icons/react/dist/csr/CaretLeft";
 import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { Cup } from "@/components/art/cup";
 import { Ingredient } from "@/components/art/ingredient";
 import { drinkHash, type Drink } from "@/lib/drinks";
@@ -47,8 +47,9 @@ export function Showcase({ drinks }: { drinks: Drink[] }) {
     window.dispatchEvent(new Event(HASH_EVENT));
   };
 
-  // Recolour the whole page: registered custom properties on <html> transition in CSS.
-  useEffect(() => {
+  // Recolour the whole page: write the theme on <html>; elements fade their own colours in CSS.
+  // Layout effect, so the new theme lands in the same frame as the slide change (one restyle, not two).
+  useLayoutEffect(() => {
     const { bg, bg2, ink, pop, onPop } = drink.theme;
     const style = document.documentElement.style;
     Object.entries({ "--bg": bg, "--bg-2": bg2, "--ink": ink, "--pop": pop, "--on-pop": onPop }).forEach(([k, v]) =>
@@ -197,7 +198,7 @@ export function Showcase({ drinks }: { drinks: Drink[] }) {
               type="button"
               onClick={() => go(index - 1)}
               aria-label="Previous drink"
-              className="hidden size-11 place-items-center rounded-full ring-1 ring-theme-ink/40 transition-colors hover:bg-theme-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-ink sm:grid"
+              className="hidden size-11 place-items-center rounded-full ring-1 ring-theme-ink/40 transition-[color,background-color,box-shadow] hover:bg-theme-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-ink sm:grid"
             >
               <CaretLeftIcon className="size-5" weight="bold" />
             </button>
@@ -209,7 +210,7 @@ export function Showcase({ drinks }: { drinks: Drink[] }) {
                     onClick={() => go(i)}
                     aria-label={d.name}
                     aria-pressed={i === index}
-                    className="grid size-10 place-items-center overflow-hidden rounded-full bg-theme-ink/10 ring-theme-ink transition-[box-shadow,transform] duration-200 hover:bg-theme-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-ink aria-pressed:scale-110 aria-pressed:ring-2 sm:size-12"
+                    className="grid size-10 place-items-center overflow-hidden rounded-full bg-theme-ink/10 ring-theme-ink transition-[background-color,box-shadow,transform] duration-200 hover:bg-theme-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-ink aria-pressed:scale-110 aria-pressed:ring-2 sm:size-12"
                   >
                     <Cup drink={d} decorative className="h-[85%] w-auto translate-y-[6%]" />
                   </button>
@@ -220,7 +221,7 @@ export function Showcase({ drinks }: { drinks: Drink[] }) {
               type="button"
               onClick={() => go(index + 1)}
               aria-label="Next drink"
-              className="hidden size-11 place-items-center rounded-full ring-1 ring-theme-ink/40 transition-colors hover:bg-theme-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-ink sm:grid"
+              className="hidden size-11 place-items-center rounded-full ring-1 ring-theme-ink/40 transition-[color,background-color,box-shadow] hover:bg-theme-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-ink sm:grid"
             >
               <CaretRightIcon className="size-5" weight="bold" />
             </button>
